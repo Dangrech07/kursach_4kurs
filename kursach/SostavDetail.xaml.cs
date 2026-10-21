@@ -23,5 +23,15 @@ namespace kursach
         {
             InitializeComponent();
         }
+
+        private void AddEdit_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void Cancel_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
