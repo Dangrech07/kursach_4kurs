@@ -1,0 +1,40 @@
+﻿<Window x:Class="kursach.Detali_AddEdit"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:kursach"
+        mc:Ignorable="d"
+        Title="Detali" Height="400" Width="250" ResizeMode="NoResize">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Label Content="Код детали" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <TextBox x:Name="tb_kod" HorizontalAlignment="Center" Grid.Row="1" TextWrapping="Wrap" VerticalAlignment="Center" Width="120"/>
+
+        <Label Content="Название детали" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="2"/>
+        <TextBox x:Name="tb_Name" HorizontalAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Center" Grid.Row="3" Width="120"/>
+
+        <Label Content="Единица измерения" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="4"/>
+        <TextBox x:Name="tb_Ed_izm" HorizontalAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Center" Grid.Row="5" Width="120"/>
+
+        <Label Content="Покупаем\производим" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="6"/>
+        <ComboBox x:Name="cb_pokup_proiz" Grid.Row="7" HorizontalAlignment="Center" VerticalAlignment="Center" Width="120" Text="{Binding Path=IsPurchased}">
+            <ComboBoxItem Content="Покупаем"/>
+            <ComboBoxItem Content="Пороизводим"/>
+        </ComboBox>
+
+        <Button x:Name="btn_AddEdit" Content="Button" Grid.Row="8" HorizontalAlignment="Center" VerticalAlignment="Center" Click="AddEdit_Click"/>
+        <Button Content="Отмена" Grid.Row="9" HorizontalAlignment="Center" VerticalAlignment="Center" Click="Cancel_Click"/>
+    </Grid>
+</Window>

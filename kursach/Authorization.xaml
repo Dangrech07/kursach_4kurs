@@ -1,0 +1,30 @@
+﻿<Window x:Class="kursach.Authorization"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:kursach"
+        mc:Ignorable="d"
+        Title="Авторизация" Width="300" FontSize="20" ResizeMode="NoResize" SizeToContent="Height" Activated="Window_Activated">
+    <StackPanel x:Name="stackPanel">
+        <Label Content="Логин"/>
+        <TextBox x:Name="tb_login" Grid.Row="1"/>
+
+        <Label Content="Пароль" Grid.Row="2"/>
+        <PasswordBox x:Name="tb_Pass" PasswordChar="*" Grid.Row="3"/>
+        
+        <Grid x:Name="grid" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <TextBlock x:Name="txt_captcha" Background="Gray" FontSize="28" Grid.Row="0" TextAlignment="Center"/>
+            <Line x:Name="line" Grid.Row="0" Stroke="Black"/>
+            <TextBox x:Name="tb_captcha" Grid.Row="1"/>
+        </Grid>
+        
+        <Button Content="Войти" IsDefault="True"  Grid.Row="4" Click="Login_Click"/>
+        <Button Content="Отмена" IsCancel="True"  Grid.Row="5" Click="Cancel_Click"/>
+        <Button Content="Войти как гость"  Grid.Row="6" Click="Guest_Click"/>
+    </StackPanel>
+</Window>
