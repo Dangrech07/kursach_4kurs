@@ -1,0 +1,38 @@
+﻿<Window x:Class="kursach.SpecificationsAddEdit"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:kursach"
+        mc:Ignorable="d"
+        Title="Specifications" Height="450" Width="400">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+
+        <Label Content="№ Спецификации" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+        <TextBox x:Name="tb_numSP" HorizontalAlignment="Center" VerticalAlignment="Top" Grid.Row="1" Width="50" IsReadOnly="True"/>
+
+        <Label Content="№ Детали" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Column="1"/>
+        <TextBox x:Name="tb_numDetail" HorizontalAlignment="Center" VerticalAlignment="Top" Grid.Row="1" Grid.Column="1" Width="50"/>
+
+        <Label Content="№ Компонента детали" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Row="1"/>
+        <TextBox x:Name="tb_numCompDetail" HorizontalAlignment="Center" VerticalAlignment="Top" Grid.Row="2" Width="50"/>
+
+        <Label Content="Количество" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Row="1" Grid.Column="1"/>
+        <TextBox x:Name="tb_quant" HorizontalAlignment="Center" VerticalAlignment="Top" Grid.Row="2" Grid.Column="1" Width="50"/>
+
+        <Button x:Name="btn_AddEdit" Content="73782346" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="2"/>
+        <Button Content="Отмена" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="2" Grid.Column="1"/>
+
+
+    </Grid>
+</Window>

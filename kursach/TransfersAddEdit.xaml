@@ -1,0 +1,58 @@
+﻿<Window x:Class="kursach.TransfersAddEdit"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:kursach"
+        mc:Ignorable="d"
+        Title="Transfers" Height="450" Width="400">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="1*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+        
+        <Label Content="ID перемещения" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <TextBox x:Name="tb_id" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="1" Width="50" IsReadOnly="True"/>
+
+        <Label Content="Количество стали" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1"/>
+        <TextBox x:Name="tb_quantSteel" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="1" Grid.Column="1" Width="120"/>
+
+        <Label Content="Количество чугуна" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="2"/>
+        <TextBox x:Name="tb_quantChugun" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="3" Width="120"/>
+
+        <Label Content="Количество алюминия" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="2" Grid.Column="1"/>
+        <TextBox x:Name="tb_quantAluminium" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="3" Grid.Column="1" Width="120"/>
+
+        <Label Content="Количество меди" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="4"/>
+        <TextBox x:Name="tb_quantCooper" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="5" Width="120"/>
+
+        <Label Content="Количество латуни" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="4" Grid.Column="1"/>
+        <TextBox x:Name="tb_quantBrass" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="5" Grid.Column="1" Width="120"/>
+
+        <Label Content="Количество бронзы" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="6"/>
+        <TextBox x:Name="tb_quantBronze" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="7" Width="120"/>
+
+        <Label Content="ID пользователя" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="6" Grid.Column="1"/>
+        <TextBox x:Name="tb_idUser" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="7" Grid.Column="1" Width="50"/>
+
+        <Label Content="Дата перемещения" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="8"/>
+        <DatePicker x:Name="dp_dateTransfer" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="9"/>
+
+        <Button x:Name="btn_AddEdit" Content="3423423" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="8" Grid.Column="1"/>
+        <Button Content="Отмена" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="9" Grid.Column="1"/>
+
+    </Grid>
+</Window>
