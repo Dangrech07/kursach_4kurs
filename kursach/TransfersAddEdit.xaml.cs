@@ -17,9 +17,9 @@ namespace kursach
     /// <summary>
     /// Логика взаимодействия для Transfers.xaml
     /// </summary>
-    public partial class Transfers : Window
+    public partial class TransfersAddEdit : Window
     {
-        public Transfers()
+        public TransfersAddEdit()
         {
             InitializeComponent();
         }

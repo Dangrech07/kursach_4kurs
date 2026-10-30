@@ -17,9 +17,9 @@ namespace kursach
     /// <summary>
     /// Логика взаимодействия для SostavDetail.xaml
     /// </summary>
-    public partial class SostavDetail : Window
+    public partial class SostavDetailAddEdit : Window
     {
-        public SostavDetail()
+        public SostavDetailAddEdit()
         {
             InitializeComponent();
         }

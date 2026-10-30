@@ -17,9 +17,9 @@ namespace kursach
     /// <summary>
     /// Логика взаимодействия для Specifications.xaml
     /// </summary>
-    public partial class Specifications : Window
+    public partial class SpecificationsAddEdit : Window
     {
-        public Specifications()
+        public SpecificationsAddEdit()
         {
             InitializeComponent();
         }

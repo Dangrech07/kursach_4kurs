@@ -395,6 +395,77 @@ namespace kursach
             }
             if (ti_sostav_detali.IsSelected)
             {
+                Data.CompOfDetail = null;
+                SostavDetailAddEdit f = new SostavDetailAddEdit();
+                f.Owner = this;
+                f.ShowDialog();
+                LoadDBinDG();
+            }
+            if (ti_sklad.IsSelected)
+            {
+                Data.warehouse = null;
+                SkladiAddEdit f = new SkladiAddEdit();
+                f.Owner = this;
+                f.ShowDialog();
+                LoadDBinDG();
+            }
+            if (ti_peremeshenie.IsSelected)
+            {
+                Data.transfer = null;
+                TransfersAddEdit f = new TransfersAddEdit();
+                f.Owner = this;
+                f.ShowDialog();
+                LoadDBinDG();
+            }
+            if (ti_componentiProizZakazov.IsSelected)
+            {
+                Data.productionOrderComp = null;
+                CompProizZakazovAddEdit f = new CompProizZakazovAddEdit();
+                f.Owner = this;
+                f.ShowDialog();
+                LoadDBinDG();
+            }
+            if (ti_proizZakazi.IsSelected)
+            {
+                Data.productionOrder = null;
+                ProizvodZakazAddEdit f = new ProizvodZakazAddEdit();
+                f.Owner = this;
+                f.ShowDialog();
+                LoadDBinDG();
+            }
+            if (ti_ostatki_na_sklade.IsSelected)
+            {
+                Data.warehouseStock = null;
+                OstatkiNaSkladeAddEdit f = new OstatkiNaSkladeAddEdit();
+                f.Owner = this;
+                f.ShowDialog();
+                LoadDBinDG();
+            }
+            if (ti_specificatsii.IsSelected)
+            {
+                Data.specification = null;
+                SpecificationsAddEdit f = new SpecificationsAddEdit();
+                f.Owner = this;
+                f.ShowDialog();
+                LoadDBinDG();
+            }
+        }
+
+        private void Edit_Click(object sender, RoutedEventArgs e)
+        {
+            if (ti_detali.IsSelected)
+            {
+                if(dg_ditail.SelectedItem != null)
+                {
+                    Data.detali = (Detail)dg_ditail.SelectedItem;
+                    Detali_AddEdit f = new Detali_AddEdit();
+                    f.Owner = this;
+                    f.ShowDialog();
+                    LoadDBinDG();
+                }
+            }
+            if (ti_sostav_detali.IsSelected)
+            {
 
             }
             if (ti_sklad.IsSelected)
@@ -458,6 +529,3 @@ namespace kursach
         //}
     }
 }
-
-
-
