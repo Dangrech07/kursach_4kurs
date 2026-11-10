@@ -43,9 +43,8 @@ public partial class AccountingForPartSpecificationsContext : DbContext
     {
         modelBuilder.Entity<CompositionOfDetail>(entity =>
         {
-            entity.HasKey(e => e.IdDetail);
+            entity.HasNoKey();
 
-            entity.Property(e => e.IdDetail).ValueGeneratedNever();
             entity.Property(e => e.Aluminum).HasDefaultValue(false);
             entity.Property(e => e.Brass).HasDefaultValue(false);
             entity.Property(e => e.Bronze).HasDefaultValue(false);
@@ -53,8 +52,8 @@ public partial class AccountingForPartSpecificationsContext : DbContext
             entity.Property(e => e.Copper).HasDefaultValue(false);
             entity.Property(e => e.Steel).HasDefaultValue(false);
 
-            entity.HasOne(d => d.IdDetailNavigation).WithOne(p => p.CompositionOfDetail)
-                .HasForeignKey<CompositionOfDetail>(d => d.IdDetail)
+            entity.HasOne(d => d.IdDetailNavigation).WithMany()
+                .HasForeignKey(d => d.IdDetail)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CompositionOfDetails_Details");
         });
@@ -63,14 +62,8 @@ public partial class AccountingForPartSpecificationsContext : DbContext
         {
             entity.HasKey(e => e.IdDetail);
 
-            entity.HasIndex(e => e.Code, "UQ_Details_Code").IsUnique();
-
-            entity.Property(e => e.Code).HasMaxLength(50);
-            entity.Property(e => e.IsPurchased).HasDefaultValue(true);
-            entity.Property(e => e.NameDetail).HasMaxLength(200);
-            entity.Property(e => e.Unit)
-                .HasMaxLength(20)
-                .HasDefaultValue("шт");
+            entity.Property(e => e.IsPurchased).HasDefaultValueSql("((1))");
+            entity.Property(e => e.Unit).HasDefaultValue("шт");
         });
 
         modelBuilder.Entity<ProductionOrder>(entity =>

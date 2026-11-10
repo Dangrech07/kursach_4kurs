@@ -13,9 +13,7 @@ public partial class Detail
 
     public string Unit { get; set; } = null!;
 
-    public bool IsPurchased { get; set; }
-
-    public virtual CompositionOfDetail? CompositionOfDetail { get; set; }
+    public string IsPurchased { get; set; } = null!;
 
     public virtual ICollection<ProductionOrderComponent> ProductionOrderComponents { get; set; } = new List<ProductionOrderComponent>();
 

@@ -15,6 +15,17 @@ namespace kursach
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
+    public static class Data
+    {
+        public static Detail? detali;
+        public static CompositionOfDetail? CompOfDetail;
+        public static ProductionOrder? productionOrder;
+        public static ProductionOrderComponent? productionOrderComp;
+        public static Specification? specification;
+        public static Transfer? transfer;
+        public static Warehouse? warehouse;
+        public static WarehouseStock? warehouseStock;
+    }
     public partial class MainWindow : Window
     {
         public MainWindow()
@@ -30,17 +41,7 @@ namespace kursach
 
             public static string Right;
         }
-        public static class Data 
-        {
-            public static Detail? detali;
-            public static CompositionOfDetail? CompOfDetail;
-            public static ProductionOrder? productionOrder; 
-            public static ProductionOrderComponent? productionOrderComp;
-            public static Specification? specification;
-            public static Transfer? transfer;
-            public static Warehouse? warehouse;
-            public static WarehouseStock? warehouseStock;
-        }
+        
 
         private void Window_Initialized(object sender, EventArgs e)
         {
