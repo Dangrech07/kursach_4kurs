@@ -1,4 +1,5 @@
-﻿using System;
+﻿using kursach.ModelsDB;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -23,7 +24,24 @@ namespace kursach
         {
             InitializeComponent();
         }
-
+        AccountingForPartSpecificationsContext db = new AccountingForPartSpecificationsContext();
+        CompositionOfDetail sostav = new CompositionOfDetail();
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            if (Data.CompOfDetail == null)
+            {
+                Title = "Добавление записи";
+                btn_AddEdit.Content = "Добавить";
+                sostav = new CompositionOfDetail();
+            }
+            else
+            {
+                Title = "Изменение";
+                btn_AddEdit.Content = "Изменить";
+                sostav = db.CompositionOfDetails.Find(Data.CompOfDetail.IdDetailNavigation);
+            }
+            DataContext = sostav;
+        }
         private void AddEdit_Click(object sender, RoutedEventArgs e)
         {
 

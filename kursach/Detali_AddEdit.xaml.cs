@@ -28,8 +28,6 @@ namespace kursach
         Detail detail;
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            cb_pokup_proiz.ItemsSource= db.Details.ToList();
-            cb_pokup_proiz.DisplayMemberPath = "IsPurchased";
             if(Data.detali == null)
             {
                 Title = "Добавление записи";
@@ -42,7 +40,7 @@ namespace kursach
                 btn_AddEdit.Content = "Изменить";
                 detail = db.Details.Find(Data.detali.IdDetail);
             }
-            DataContext = db;
+            DataContext = detail;
         }
         private void AddEdit_Click(object sender, RoutedEventArgs e)
         {

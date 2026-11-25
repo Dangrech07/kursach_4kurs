@@ -495,6 +495,14 @@ namespace kursach
 
             }
         }
+
+        private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if(e.Source is TabControl)
+            {
+                LoadDBinDG();
+            }
+        }
         //if (ti_detali.IsSelected)
         //    {
 

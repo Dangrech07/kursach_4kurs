@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:kursach"
         mc:Ignorable="d"
-        Title="SostavDetail" Height="450" Width="400">
+        Title="SostavDetail" Height="450" Width="400" Loaded="Window_Loaded">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="1*"/>
@@ -20,16 +20,16 @@
             <ColumnDefinition Width="1*"/>
         </Grid.ColumnDefinitions>
         <Label Content="№ детали" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-        <TextBox x:Name="tb_numDetail" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Width="120"/>
+        <TextBox x:Name="tb_numDetail" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Width="120" Text="{Binding Path=IdDetailNavigation}"/>
         <Label Content="Название детали" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1"/>
-        <TextBox x:Name="tb_nameDelail" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Width="120" Grid.Column="1"/>
+        <TextBox x:Name="tb_nameDelail" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Width="120" Grid.Column="1" Text="{Binding Path=NameDetail}"/>
 
-        <CheckBox x:Name="Chb_steel" Content="Сталь" Grid.Row="2"/>
-        <CheckBox x:Name="Chb_chugun" Content="Чугун" Grid.Row="3"/>
-        <CheckBox x:Name="Chb_aluminium" Content="Алюминий" Grid.Row="4"/>
-        <CheckBox x:Name="Chb_cuprum" Content="Медь" Grid.Row="2" Grid.Column="1"/>
-        <CheckBox x:Name="Chb_latun" Content="Латунь" Grid.Row="3" Grid.Column="1"/>
-        <CheckBox x:Name="Chb_bronze" Content="Бронза" Grid.Row="4" Grid.Column="1"/>
+        <CheckBox x:Name="Chb_steel" Content="Сталь" Grid.Row="2" IsChecked="{Binding Path=Steel}"/>
+        <CheckBox x:Name="Chb_chugun" Content="Чугун" Grid.Row="3" IsChecked="{Binding Path=CastIron}"/>
+        <CheckBox x:Name="Chb_aluminium" Content="Алюминий" Grid.Row="4" IsChecked="{Binding Path=Aluminium}"/>
+        <CheckBox x:Name="Chb_cooper" Content="Медь" Grid.Row="2" Grid.Column="1" IsChecked="{Binding Path=Cooper}"/>
+        <CheckBox x:Name="Chb_latun" Content="Латунь" Grid.Row="3" Grid.Column="1" IsChecked="{Binding Path=Brass}"/>
+        <CheckBox x:Name="Chb_bronze" Content="Бронза" Grid.Row="4" Grid.Column="1" IsChecked="{Binding Path=Bronze}"/>
 
         <Button x:Name="btn_AddEdit" Content="Button" Grid.Row="5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
         <Button Content="Отмена" Grid.Row="5" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1"/>

@@ -15,6 +15,8 @@ public partial class Detail
 
     public string IsPurchased { get; set; } = null!;
 
+    public virtual CompositionOfDetail? CompositionOfDetail { get; set; }
+
     public virtual ICollection<ProductionOrderComponent> ProductionOrderComponents { get; set; } = new List<ProductionOrderComponent>();
 
     public virtual ICollection<ProductionOrder> ProductionOrders { get; set; } = new List<ProductionOrder>();

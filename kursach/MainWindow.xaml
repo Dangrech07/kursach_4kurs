@@ -15,7 +15,7 @@
             <MenuItem Header="бе"/>
             <MenuItem Header="ме"/>
         </Menu>
-        <TabControl Grid.Row="1">
+        <TabControl Grid.Row="1" SelectionChanged="TabControl_SelectionChanged">
             <TabItem Header="Детали" x:Name="ti_detali">
                 <Grid Background="#FFE5E5E5">
                     <Grid.ColumnDefinitions>
