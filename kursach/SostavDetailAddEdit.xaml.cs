@@ -38,18 +38,47 @@ namespace kursach
             {
                 Title = "Изменение";
                 btn_AddEdit.Content = "Изменить";
-                sostav = db.CompositionOfDetails.Find(Data.CompOfDetail.IdDetailNavigation);
+                sostav = db.CompositionOfDetails.Find(Data.CompOfDetail.IdDetail);
             }
             DataContext = sostav;
         }
         private void AddEdit_Click(object sender, RoutedEventArgs e)
         {
+            StringBuilder errors = new StringBuilder();
+            int x;
+            bool pr = Int32.TryParse(tb_numDetail.Text, out x);
+            if (!pr) errors.AppendLine("Некорректный ввод номера детали!");
+            if (tb_nameDelail.Text == null) errors.AppendLine("Введите название детали!");
 
+            if(errors.Length > 0)
+            {
+                MessageBox.Show(errors.ToString());
+                return;
+            }
+
+            try
+            {
+                if (Data.CompOfDetail == null)
+                {
+                    db.CompositionOfDetails.Add(sostav);
+                    db.SaveChanges();
+                }
+                else
+                {
+                    db.SaveChanges();
+                }
+                this.Close();
+            }
+            catch (Exception ex)
+            {
+                db.CompositionOfDetails.Remove(sostav);
+                MessageBox.Show(ex.Message.ToString());
+            }
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e)
         {
-
+            Close();
         }
     }
 }

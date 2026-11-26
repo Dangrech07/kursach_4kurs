@@ -467,32 +467,81 @@ namespace kursach
             }
             if (ti_sostav_detali.IsSelected)
             {
-
+                if (dg_sostavditail.SelectedItem != null)
+                {
+                    Data.CompOfDetail = (CompositionOfDetail)dg_sostavditail.SelectedItem;
+                    SostavDetailAddEdit f = new SostavDetailAddEdit();
+                    f.Owner = this;
+                    f.ShowDialog();
+                    LoadDBinDG();
+                }
             }
             if (ti_sklad.IsSelected)
             {
-
+                if (dg_sklad.SelectedItem != null)
+                {
+                    Data.warehouse = (Warehouse)dg_sklad.SelectedItem;
+                    SkladiAddEdit f = new SkladiAddEdit();
+                    f.Owner = this;
+                    f.ShowDialog();
+                    LoadDBinDG();
+                }
             }
 
             if (ti_peremeshenie.IsSelected)
             {
-
+                if (dg_transfer.SelectedItem != null)
+                {
+                    Data.transfer = (Transfer)dg_transfer.SelectedItem;
+                    TransfersAddEdit f = new TransfersAddEdit();
+                    f.Owner = this;
+                    f.ShowDialog();
+                    LoadDBinDG();
+                }
             }
             if (ti_componentiProizZakazov.IsSelected)
             {
-
+                if (dg_componentorder.SelectedItem != null)
+                {
+                    Data.productionOrderComp = (ProductionOrderComponent)dg_componentorder.SelectedItem;
+                    CompProizZakazovAddEdit f = new CompProizZakazovAddEdit();
+                    f.Owner = this;
+                    f.ShowDialog();
+                    LoadDBinDG();
+                }
             }
             if (ti_proizZakazi.IsSelected)
             {
-
+                if (dg_order.SelectedItem != null)
+                {
+                    Data.productionOrder = (ProductionOrder)dg_order.SelectedItem;
+                    ProizvodZakazAddEdit f = new ProizvodZakazAddEdit();
+                    f.Owner = this;
+                    f.ShowDialog();
+                    LoadDBinDG();
+                }
             }
             if (ti_ostatki_na_sklade.IsSelected)
             {
-
+                if (dg_ostatki.SelectedItem != null)
+                {
+                    Data.warehouseStock = (WarehouseStock)dg_ostatki.SelectedItem;
+                    OstatkiNaSkladeAddEdit f = new OstatkiNaSkladeAddEdit();
+                    f.Owner = this;
+                    f.ShowDialog();
+                    LoadDBinDG();
+                }
             }
             if (ti_specificatsii.IsSelected)
             {
-
+                if (dg_specific.SelectedItem != null)
+                {
+                    Data.specification = (Specification)dg_specific.SelectedItem;
+                    SpecificationsAddEdit f = new SpecificationsAddEdit();
+                    f.Owner = this;
+                    f.ShowDialog();
+                    LoadDBinDG();
+                }
             }
         }
 
