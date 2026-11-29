@@ -64,7 +64,7 @@ namespace kursach
             using(AccountingForPartSpecificationsContext _db = new AccountingForPartSpecificationsContext())
             {
                 var user = _db.Users.Where(user => user.Login == tb_login.Text && user.Password == tb_Pass.Password);
-                if(user.Count() == 1 && txt_captcha.Text == tb_captcha.Text)
+                if (user.Count() == 1 && txt_captcha.Text == tb_captcha.Text)
                 {
                     MainWindow.Auth.Login = true;
                     MainWindow.Auth.LastName = user.First().LastName;

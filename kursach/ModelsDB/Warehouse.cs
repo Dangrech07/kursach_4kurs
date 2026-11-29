@@ -11,7 +11,13 @@ public partial class Warehouse
 
     public string? Address { get; set; }
 
+    public bool IsActive { get; set; }
+
     public virtual ICollection<ProductionOrder> ProductionOrders { get; set; } = new List<ProductionOrder>();
+
+    public virtual ICollection<Transfer> TransferIdWarehouseFromNavigations { get; set; } = new List<Transfer>();
+
+    public virtual ICollection<Transfer> TransferIdWarehouseToNavigations { get; set; } = new List<Transfer>();
 
     public virtual ICollection<WarehouseStock> WarehouseStocks { get; set; } = new List<WarehouseStock>();
 }
