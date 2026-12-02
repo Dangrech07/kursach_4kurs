@@ -11,17 +11,13 @@ public partial class User
 
     public string Name { get; set; } = null!;
 
-    public string? MiddleName { get; set; }
+    public int Role { get; set; }
+
+    public DateTime DateOfBirth { get; set; }
 
     public string Login { get; set; } = null!;
 
     public string Password { get; set; } = null!;
-
-    public int Role { get; set; }
-
-    public DateOnly DateOfBirth { get; set; }
-
-    public bool IsActive { get; set; }
 
     public virtual ICollection<ProductionOrder> ProductionOrders { get; set; } = new List<ProductionOrder>();
 
