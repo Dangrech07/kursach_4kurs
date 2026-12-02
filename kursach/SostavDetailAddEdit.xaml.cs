@@ -38,7 +38,7 @@ namespace kursach
             {
                 Title = "Изменение";
                 btn_AddEdit.Content = "Изменить";
-                sostav = db.CompositionOfDetails.Find(Data.CompOfDetail.IdDetail);
+                sostav = db.CompositionOfDetails.Find(Data.CompOfDetail.Code);
             }
             DataContext = sostav;
         }
@@ -46,8 +46,10 @@ namespace kursach
         {
             StringBuilder errors = new StringBuilder();
             int x;
-            bool pr = Int32.TryParse(tb_numDetail.Text, out x);
-            if (!pr) errors.AppendLine("Некорректный ввод номера детали!");
+
+            string size = Data.CompOfDetail.Code.ToString();
+            int new_index = size.Length + 1;
+            tb_CodeDetail.Text = new_index.ToString();
             if (tb_nameDelail.Text == null) errors.AppendLine("Введите название детали!");
 
             if(errors.Length > 0)

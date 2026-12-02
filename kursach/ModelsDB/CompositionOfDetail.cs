@@ -5,7 +5,7 @@ namespace kursach.ModelsDB;
 
 public partial class CompositionOfDetail
 {
-    public int IdDetail { get; set; }
+    public int Code { get; set; }
 
     public string NameDetail { get; set; } = null!;
 
@@ -21,5 +21,5 @@ public partial class CompositionOfDetail
 
     public bool? Bronze { get; set; }
 
-    public virtual Detail IdDetailNavigation { get; set; } = null!;
+    public virtual ICollection<Detail> Details { get; set; } = new List<Detail>();
 }

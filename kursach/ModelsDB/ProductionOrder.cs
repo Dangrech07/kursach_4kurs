@@ -28,4 +28,6 @@ public partial class ProductionOrder
     public virtual Warehouse IdWarehouseToNavigation { get; set; } = null!;
 
     public virtual ICollection<ProductionOrderComponent> ProductionOrderComponents { get; set; } = new List<ProductionOrderComponent>();
+
+    public virtual OrderStatus StatusNavigation { get; set; } = null!;
 }

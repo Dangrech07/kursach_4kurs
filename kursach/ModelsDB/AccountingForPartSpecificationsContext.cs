@@ -19,6 +19,8 @@ public partial class AccountingForPartSpecificationsContext : DbContext
 
     public virtual DbSet<Detail> Details { get; set; }
 
+    public virtual DbSet<OrderStatus> OrderStatuses { get; set; }
+
     public virtual DbSet<ProductionOrder> ProductionOrders { get; set; }
 
     public virtual DbSet<ProductionOrderComponent> ProductionOrderComponents { get; set; }
@@ -30,6 +32,14 @@ public partial class AccountingForPartSpecificationsContext : DbContext
     public virtual DbSet<User> Users { get; set; }
 
     public virtual DbSet<UserRole> UserRoles { get; set; }
+
+    public virtual DbSet<VwCompositionOfDetail> VwCompositionOfDetails { get; set; }
+
+    public virtual DbSet<VwProductionOrder> VwProductionOrders { get; set; }
+
+    public virtual DbSet<VwSpecification> VwSpecifications { get; set; }
+
+    public virtual DbSet<VwWarehouseStock> VwWarehouseStocks { get; set; }
 
     public virtual DbSet<Warehouse> Warehouses { get; set; }
 
@@ -43,34 +53,38 @@ public partial class AccountingForPartSpecificationsContext : DbContext
     {
         modelBuilder.Entity<CompositionOfDetail>(entity =>
         {
-            entity.HasKey(e => e.IdDetail);
+            entity.HasKey(e => e.Code);
 
-            entity.Property(e => e.IdDetail).ValueGeneratedOnAdd();
             entity.Property(e => e.Aluminum).HasDefaultValue(false);
             entity.Property(e => e.Brass).HasDefaultValue(false);
             entity.Property(e => e.Bronze).HasDefaultValue(false);
             entity.Property(e => e.CastIron).HasDefaultValue(false);
             entity.Property(e => e.Copper).HasDefaultValue(false);
             entity.Property(e => e.Steel).HasDefaultValue(false);
-
-            entity.HasOne(d => d.IdDetailNavigation).WithOne(p => p.CompositionOfDetail)
-                .HasForeignKey<CompositionOfDetail>(d => d.IdDetail)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_CompositionOfDetails_Details");
         });
 
         modelBuilder.Entity<Detail>(entity =>
         {
             entity.HasKey(e => e.IdDetail);
 
-            entity.HasIndex(e => e.Code, "UQ_Details_Code").IsUnique();
-
-            entity.Property(e => e.Code).HasMaxLength(50);
             entity.Property(e => e.IsPurchased).HasDefaultValueSql("((1))");
-            entity.Property(e => e.NameDetail).HasMaxLength(200);
-            entity.Property(e => e.Unit)
-                .HasMaxLength(20)
-                .HasDefaultValue("шт");
+            entity.Property(e => e.Unit).HasDefaultValue("шт");
+
+            entity.HasOne(d => d.CodeNavigation).WithMany(p => p.Details)
+                .HasForeignKey(d => d.Code)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Details_CompositionOfDetails");
+        });
+
+        modelBuilder.Entity<OrderStatus>(entity =>
+        {
+            entity.HasKey(e => e.Status);
+
+            entity.ToTable("OrderStatus");
+
+            entity.HasIndex(e => e.NameStatus, "UQ_OrderStatus_Name").IsUnique();
+
+            entity.Property(e => e.NameStatus).HasMaxLength(50);
         });
 
         modelBuilder.Entity<ProductionOrder>(entity =>
@@ -98,6 +112,11 @@ public partial class AccountingForPartSpecificationsContext : DbContext
                 .HasForeignKey(d => d.IdWarehouseTo)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Orders_Warehouse");
+
+            entity.HasOne(d => d.StatusNavigation).WithMany(p => p.ProductionOrders)
+                .HasForeignKey(d => d.Status)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Orders_Status");
         });
 
         modelBuilder.Entity<ProductionOrderComponent>(entity =>
@@ -166,6 +185,52 @@ public partial class AccountingForPartSpecificationsContext : DbContext
             entity.HasKey(e => e.IdRole);
 
             entity.ToTable("UserRole");
+        });
+
+        modelBuilder.Entity<VwCompositionOfDetail>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToView("vw_CompositionOfDetails");
+
+            entity.Property(e => e.НазваниеДетали).HasColumnName("Название детали");
+        });
+
+        modelBuilder.Entity<VwProductionOrder>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToView("vw_ProductionOrders");
+
+            entity.Property(e => e.ДатаЗавершения)
+                .HasColumnType("datetime")
+                .HasColumnName("Дата завершения");
+            entity.Property(e => e.ДатаСоздания)
+                .HasColumnType("datetime")
+                .HasColumnName("Дата создания");
+            entity.Property(e => e.Склад).HasMaxLength(200);
+            entity.Property(e => e.Статус).HasMaxLength(50);
+        });
+
+        modelBuilder.Entity<VwSpecification>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToView("vw_Specifications");
+
+            entity.Property(e => e.РодительскаяДеталь).HasColumnName("Родительская деталь");
+        });
+
+        modelBuilder.Entity<VwWarehouseStock>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToView("vw_WarehouseStock");
+
+            entity.Property(e => e.ПоследнееИзменение)
+                .HasColumnType("datetime")
+                .HasColumnName("Последнее изменение");
+            entity.Property(e => e.Склад).HasMaxLength(200);
         });
 
         modelBuilder.Entity<Warehouse>(entity =>

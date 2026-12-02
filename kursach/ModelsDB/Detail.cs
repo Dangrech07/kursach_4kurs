@@ -7,7 +7,7 @@ public partial class Detail
 {
     public int IdDetail { get; set; }
 
-    public string Code { get; set; } = null!;
+    public int Code { get; set; }
 
     public string NameDetail { get; set; } = null!;
 
@@ -15,7 +15,7 @@ public partial class Detail
 
     public string IsPurchased { get; set; } = null!;
 
-    public virtual CompositionOfDetail? CompositionOfDetail { get; set; }
+    public virtual CompositionOfDetail CodeNavigation { get; set; } = null!;
 
     public virtual ICollection<ProductionOrderComponent> ProductionOrderComponents { get; set; } = new List<ProductionOrderComponent>();
 
