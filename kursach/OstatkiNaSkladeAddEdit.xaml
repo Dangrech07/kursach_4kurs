@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:kursach"
         mc:Ignorable="d"
-        Title="OstatkiNaSklade" Height="450" Width="400">
+        Title="OstatkiNaSklade" Height="450" Width="400" Loaded="Window_Loaded">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="1*"/>
@@ -20,19 +20,20 @@
         </Grid.ColumnDefinitions>
 
         <Label Content="№ Детали" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
-        <TextBox x:Name="tb_numDitail" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Top" Width="120"/>
+        <TextBox x:Name="tb_numDetail" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Top" Width="120" Text="{Binding Path=IdDetail}"/>
 
         <Label Content="№ Склада" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Column="1"/>
-        <TextBox x:Name="tb_numSklad" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Top" Width="120" Grid.Column="1"/>
+        <TextBox x:Name="tb_numSklad" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Top" Width="120" Grid.Column="1" Text="{Binding Path=IdWarehouse}"/>
 
         <Label Content="Количество" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Row="1"/>
-        <TextBox x:Name="tb_Quant" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Top" Width="120"/>
+        <TextBox x:Name="tb_Quant" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Top" Width="120" Text="{Binding Path=Quantity}"/>
 
         <Label Content="Последнее изменение" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Row="1" Grid.Column="1"/>
-        <TextBox x:Name="tb_lastChange" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Top" Width="120" Grid.Column="1"/>
+        <DatePicker x:Name="dp_lastUpdate" Grid.Column="1" HorizontalAlignment="Center" Grid.Row="2" VerticalAlignment="Top"/>
 
-        <Button x:Name="btn_AddEdit" Content="5345345" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Row="2"/>
-        <Button Content="Отмена" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Row="2" Grid.Column="1"/>
+
+        <Button x:Name="btn_AddEdit" Content="5345345" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Row="2" Click="btn_AddEdit_Click"/>
+        <Button Content="Отмена" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Row="2" Grid.Column="1" Click="Button_Click"/>
 
     </Grid>
 </Window>

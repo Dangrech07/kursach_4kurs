@@ -54,13 +54,19 @@ public partial class AccountingForPartSpecificationsContext : DbContext
         modelBuilder.Entity<CompositionOfDetail>(entity =>
         {
             entity.HasKey(e => e.Code);
-
+            entity.Property(e => e.IdDetail).ValueGeneratedOnAdd();
             entity.Property(e => e.Aluminum).HasDefaultValue(false);
             entity.Property(e => e.Brass).HasDefaultValue(false);
             entity.Property(e => e.Bronze).HasDefaultValue(false);
             entity.Property(e => e.CastIron).HasDefaultValue(false);
             entity.Property(e => e.Copper).HasDefaultValue(false);
+
             entity.Property(e => e.Steel).HasDefaultValue(false);
+
+            entity.HasOne(d => d.IdDetail).WithOne(p => p.CompositionOfDetail)
+                .HasForeignKey<CompositionOfDetail>(d => d.IdDetail)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompositionOfDetails_Details");
         });
 
         modelBuilder.Entity<Detail>(entity =>
@@ -91,12 +97,11 @@ public partial class AccountingForPartSpecificationsContext : DbContext
         {
             entity.HasKey(e => e.IdOrder);
 
-            entity.HasIndex(e => e.Status, "IX_Orders_Status");
-
             entity.Property(e => e.DateCompleted).HasColumnType("datetime");
             entity.Property(e => e.DateCreated)
                 .HasDefaultValueSql("(getdate())")
                 .HasColumnType("datetime");
+            entity.Property(e => e.Status).HasDefaultValueSql("((0))");
 
             entity.HasOne(d => d.IdDetailNavigation).WithMany(p => p.ProductionOrders)
                 .HasForeignKey(d => d.IdDetail)
@@ -121,10 +126,12 @@ public partial class AccountingForPartSpecificationsContext : DbContext
 
         modelBuilder.Entity<ProductionOrderComponent>(entity =>
         {
-            entity.HasKey(e => new { e.IdOrder, e.IdComponentDetail });
+            entity.HasKey(e => e.IdComponentDetail).HasName("PK_ProductionOrderComponents_1");
 
-            entity.HasOne(d => d.IdComponentDetailNavigation).WithMany(p => p.ProductionOrderComponents)
-                .HasForeignKey(d => d.IdComponentDetail)
+            entity.Property(e => e.IdComponentDetail).ValueGeneratedOnAdd();
+
+            entity.HasOne(d => d.IdComponentDetailNavigation).WithOne(p => p.ProductionOrderComponent)
+                .HasForeignKey<ProductionOrderComponent>(d => d.IdComponentDetail)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_POC_Component");
 
@@ -245,20 +252,20 @@ public partial class AccountingForPartSpecificationsContext : DbContext
 
         modelBuilder.Entity<WarehouseStock>(entity =>
         {
-            entity.HasKey(e => new { e.IdDetail, e.IdWarehouse });
-
-            entity.ToTable("WarehouseStock");
+            entity
+                .HasNoKey()
+                .ToTable("WarehouseStock");
 
             entity.Property(e => e.LastUpdate)
                 .HasDefaultValueSql("(getdate())")
                 .HasColumnType("datetime");
 
-            entity.HasOne(d => d.IdDetailNavigation).WithMany(p => p.WarehouseStocks)
+            entity.HasOne(d => d.IdDetailNavigation).WithMany()
                 .HasForeignKey(d => d.IdDetail)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Stock_Details");
 
-            entity.HasOne(d => d.IdWarehouseNavigation).WithMany(p => p.WarehouseStocks)
+            entity.HasOne(d => d.IdWarehouseNavigation).WithMany()
                 .HasForeignKey(d => d.IdWarehouse)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Stock_Warehouses");

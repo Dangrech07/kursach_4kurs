@@ -24,6 +24,4 @@ public partial class Detail
     public virtual ICollection<Specification> SpecificationIdComponentDetailNavigations { get; set; } = new List<Specification>();
 
     public virtual ICollection<Specification> SpecificationIdParentDetailNavigations { get; set; } = new List<Specification>();
-
-    public virtual ICollection<WarehouseStock> WarehouseStocks { get; set; } = new List<WarehouseStock>();
 }

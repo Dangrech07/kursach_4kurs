@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:kursach"
         mc:Ignorable="d"
-        Title="CompProizZakazov" Height="450" Width="400">
+        Title="CompProizZakazov" Height="450" Width="400" Loaded="Window_Loaded">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="1*"/>
@@ -20,19 +20,19 @@
         </Grid.ColumnDefinitions>
 
         <Label Content="№ Заказа" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
-        <TextBox x:Name="tb_numZakaz" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Top" Width="120"/>
+        <TextBox x:Name="tb_numZakaz" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Top" Width="120" Text="{Binding Path=IdOrder}" IsReadOnly="True"/>
 
         <Label Content="№ Компонента детали" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Column="1"/>
-        <TextBox x:Name="tb_numCompDetail" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Top" Width="120" Grid.Column="1"/>
+        <TextBox x:Name="tb_numCompDetail" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Top" Width="120" Grid.Column="1" Text="{Binding Path=IdComponentDetail}" IsReadOnly="True"/>
 
         <Label Content="Планируемое количество" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Row="1"/>
-        <TextBox x:Name="tb_planQuant" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Top" Width="120"/>
+        <TextBox x:Name="tb_planQuant" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Top" Width="120" Text="{Binding Path=QuantityPlanned}"/>
 
         <Label Content="Фактическое количество" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Row="1" Grid.Column="1"/>
-        <TextBox x:Name="tb_factQuant" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Top" Width="120" Grid.Column="1"/>
+        <TextBox x:Name="tb_factQuant" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Top" Width="120" Grid.Column="1" Text="{Binding Path=QuantityActual}"/>
 
-        <Button x:Name="btn_AddEdit" Content="5345345" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Row="2"/>
-        <Button Content="Отмена" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Row="2" Grid.Column="1"/>
+        <Button x:Name="btn_AddEdit" Content="5345345" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Row="2" Click="btn_AddEdit_Click"/>
+        <Button Content="Отмена" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Row="2" Grid.Column="1" Click="Button_Click"/>
 
     </Grid>
 </Window>

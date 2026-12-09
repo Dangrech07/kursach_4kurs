@@ -15,7 +15,7 @@ public partial class ProductionOrder
 
     public int IdUser { get; set; }
 
-    public byte Status { get; set; }
+    public string Status { get; set; } = null!;
 
     public DateTime DateCreated { get; set; }
 

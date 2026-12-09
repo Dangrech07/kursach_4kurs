@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:kursach"
         mc:Ignorable="d"
-        Title="ProizvodZakazAddEdit" Height="450" Width="400">
+        Title="ProizvodZakazAddEdit" Height="450" Width="400" Loaded="Window_Loaded">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="1*"/>
@@ -30,18 +30,19 @@
         <Label Content="№ Склада" HorizontalAlignment="Center" Grid.Row="2" VerticalAlignment="Center" Grid.Column="1"/>
         <Label Content="Статус" HorizontalAlignment="Center" Grid.Row="4" VerticalAlignment="Center" Grid.Column="1"/>
         <Label Content="Дата завершения" HorizontalAlignment="Center" Grid.Row="6" VerticalAlignment="Center" Grid.Column="1"/>
-        
-        <TextBox x:Name="tb_numZakaz" HorizontalAlignment="Center" Grid.Row="1" TextWrapping="Wrap" VerticalAlignment="Center" Width="120"/>
-        <TextBox x:Name="tb_numDetail" HorizontalAlignment="Center" Grid.Row="1" TextWrapping="Wrap" VerticalAlignment="Center" Width="120" Grid.Column="1"/>
-        <TextBox x:Name="tb_quant" HorizontalAlignment="Center" Grid.Row="3" TextWrapping="Wrap" VerticalAlignment="Center" Width="120"/>
-        <TextBox x:Name="tb_numSklad" HorizontalAlignment="Center" Grid.Row="3" TextWrapping="Wrap" VerticalAlignment="Center" Width="120" Grid.Column="1"/>
-        <TextBox x:Name="tb_numUser" HorizontalAlignment="Center" Grid.Row="5" TextWrapping="Wrap" VerticalAlignment="Center" Width="120"/>
-        <TextBox x:Name="tb_status" HorizontalAlignment="Center" Grid.Row="5" TextWrapping="Wrap" VerticalAlignment="Center" Width="120" Grid.Column="1"/>
-        <TextBox x:Name="tb_dateCreate" HorizontalAlignment="Center" Grid.Row="7" TextWrapping="Wrap" VerticalAlignment="Center" Width="120"/>
-        <TextBox x:Name="tb_dateEnd" HorizontalAlignment="Center" Grid.Row="7" TextWrapping="Wrap" VerticalAlignment="Center" Width="120" Grid.Column="1"/>
 
-        <Button x:Name="btn_AddEdit" Content="4234324" HorizontalAlignment="Center" Grid.Row="8" VerticalAlignment="Center"/>
-        <Button Grid.Column="1" Content="Отмена" HorizontalAlignment="Center" Grid.Row="8" VerticalAlignment="Center"/>
-
+        <TextBox x:Name="tb_numZakaz" HorizontalAlignment="Center" Grid.Row="1" TextWrapping="Wrap" VerticalAlignment="Center" Width="120" Text="{Binding Path=IdOrder}" IsReadOnly="True"/>
+        <TextBox x:Name="tb_numDetail" HorizontalAlignment="Center" Grid.Row="1" TextWrapping="Wrap" VerticalAlignment="Center" Width="120" Grid.Column="1" Text="{Binding Path=IdDetail}"/>
+        <TextBox x:Name="tb_quant" HorizontalAlignment="Center" Grid.Row="3" TextWrapping="Wrap" VerticalAlignment="Center" Width="120" Text="{Binding Path=Quantity}"/>
+        <TextBox x:Name="tb_numSklad" HorizontalAlignment="Center" Grid.Row="3" TextWrapping="Wrap" VerticalAlignment="Center" Width="120" Grid.Column="1" Text="{Binding Path=IdWarehouseTo}"/>
+        <TextBox x:Name="tb_numUser" HorizontalAlignment="Center" Grid.Row="5" TextWrapping="Wrap" VerticalAlignment="Center" Width="120" Text="{Binding Path=IdUser}"/>
+        <ComboBox x:Name="cb_status" Grid.Column="1" HorizontalAlignment="Center" Grid.Row="5" VerticalAlignment="Center" Width="120" Text="{Binding Status}">
+            <ComboBoxItem Content="Оформлен"/>
+            <ComboBoxItem Content="Завершен"/>
+        </ComboBox>
+        <Button x:Name="btn_AddEdit" Content="4234324" HorizontalAlignment="Center" Grid.Row="8" VerticalAlignment="Center" Click="btn_AddEdit_Click"/>
+        <Button Grid.Column="1" Content="Отмена" HorizontalAlignment="Center" Grid.Row="8" VerticalAlignment="Center" Click="Button_Click"/>
+        <DatePicker x:Name="dp_Create" HorizontalAlignment="Center" Grid.Row="7" VerticalAlignment="Center" Text="{Binding Path=DateCreated}"/>
+        <DatePicker x:Name="dp_End" HorizontalAlignment="Center" Grid.Row="7" Grid.Column="1" VerticalAlignment="Center" Text="{Binding Path=DateCompleted}"/>
     </Grid>
 </Window>

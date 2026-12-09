@@ -12,6 +12,4 @@ public partial class Warehouse
     public string? Address { get; set; }
 
     public virtual ICollection<ProductionOrder> ProductionOrders { get; set; } = new List<ProductionOrder>();
-
-    public virtual ICollection<WarehouseStock> WarehouseStocks { get; set; } = new List<WarehouseStock>();
 }

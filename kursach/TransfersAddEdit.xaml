@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:kursach"
         mc:Ignorable="d"
-        Title="Transfers" Height="450" Width="400">
+        Title="Transfers" Height="450" Width="400" Loaded="Window_Loaded">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="1*"/>
@@ -25,34 +25,34 @@
         </Grid.ColumnDefinitions>
         
         <Label Content="ID перемещения" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-        <TextBox x:Name="tb_id" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="1" Width="50" IsReadOnly="True"/>
+        <TextBox x:Name="tb_id" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="1" Width="50" IsReadOnly="True" Text="{Binding Path=IdConversion}"/>
 
         <Label Content="Количество стали" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1"/>
-        <TextBox x:Name="tb_quantSteel" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="1" Grid.Column="1" Width="120"/>
+        <TextBox x:Name="tb_quantSteel" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="1" Grid.Column="1" Width="120" Text="{Binding Path=QuantitySteel}"/>
 
         <Label Content="Количество чугуна" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="2"/>
-        <TextBox x:Name="tb_quantChugun" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="3" Width="120"/>
+        <TextBox x:Name="tb_quantChugun" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="3" Width="120" Text="{Binding Path=QuantityCastlron}"/>
 
         <Label Content="Количество алюминия" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="2" Grid.Column="1"/>
-        <TextBox x:Name="tb_quantAluminium" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="3" Grid.Column="1" Width="120"/>
+        <TextBox x:Name="tb_quantAluminium" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="3" Grid.Column="1" Width="120" Text="{Binding Path=QuantityAluminum}"/>
 
         <Label Content="Количество меди" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="4"/>
-        <TextBox x:Name="tb_quantCooper" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="5" Width="120"/>
+        <TextBox x:Name="tb_quantCooper" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="5" Width="120" Text="{Binding Path=QuantityCooper}"/>
 
         <Label Content="Количество латуни" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="4" Grid.Column="1"/>
-        <TextBox x:Name="tb_quantBrass" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="5" Grid.Column="1" Width="120"/>
+        <TextBox x:Name="tb_quantBrass" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="5" Grid.Column="1" Width="120" Text="{Binding Path=QuantityBrass}"/>
 
         <Label Content="Количество бронзы" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="6"/>
-        <TextBox x:Name="tb_quantBronze" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="7" Width="120"/>
+        <TextBox x:Name="tb_quantBronze" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="7" Width="120" Text="{Binding Path=QuantityBronze}"/>
 
         <Label Content="ID пользователя" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="6" Grid.Column="1"/>
-        <TextBox x:Name="tb_idUser" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="7" Grid.Column="1" Width="50"/>
+        <TextBox x:Name="tb_idUser" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="7" Grid.Column="1" Width="50" Text="{Binding Path=IdUser}"/>
 
         <Label Content="Дата перемещения" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="8"/>
-        <DatePicker x:Name="dp_dateTransfer" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="9"/>
+        <DatePicker x:Name="dp_dateTransfer" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="9" Text="{Binding Path=DateOfTransfer}"/>
 
-        <Button x:Name="btn_AddEdit" Content="3423423" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="8" Grid.Column="1"/>
-        <Button Content="Отмена" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="9" Grid.Column="1"/>
+        <Button x:Name="btn_AddEdit" Content="3423423" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="8" Grid.Column="1" Click="btn_AddEdit_Click"/>
+        <Button Content="Отмена" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="9" Grid.Column="1" Click="Button_Click"/>
 
     </Grid>
 </Window>
