@@ -41,7 +41,7 @@
                     <Button Content="Удалить" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" Click="Del_Click"/>
                 </Grid>
             </TabItem>
-            <TabItem Header="Состав деталей" x:Name="ti_sostav_detali">
+            <TabItem Header="Компоненты деталей" x:Name="ti_sostav_detali">
                 <Grid Background="#FFE5E5E5">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="1*"/>
@@ -55,13 +55,7 @@
                     <DataGrid x:Name="dg_sostavditail" Grid.ColumnSpan="3" AutoGenerateColumns="False" IsReadOnly="True">
                         <DataGrid.Columns>
                             <!--<DataGridTextColumn Header="№ Детали" Binding="{Binding IdDetail}"/>-->
-                            <DataGridTextColumn Header="Название детали" Binding="{Binding NameDetail}"/>
-                            <DataGridTextColumn Header="Сталь" Binding="{Binding Steel}"/>
-                            <DataGridTextColumn Header="Чугун" Binding="{Binding CastIron}"/>
-                            <DataGridTextColumn Header="Алюминий" Binding="{Binding Aluminum}"/>
-                            <DataGridTextColumn Header="Медь" Binding="{Binding Copper}"/>
-                            <DataGridTextColumn Header="Латунь" Binding="{Binding Brass}"/>
-                            <DataGridTextColumn Header="Бронза" Binding="{Binding Bronze}"/>
+                            <DataGridTextColumn Header="Название компонента детали" Binding="{Binding Name}"/>
                         </DataGrid.Columns>
                     </DataGrid>
                     <Button Content="Добавить" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Click="Add_Click"/>
@@ -159,10 +153,10 @@
                     <DataGrid x:Name="dg_order" Grid.ColumnSpan="3" AutoGenerateColumns="False" IsReadOnly="True">
                         <DataGrid.Columns>
                             <!--<DataGridTextColumn Header="№ Заказа" Binding="{Binding IdOrder}"/>-->
-                            <DataGridTextColumn Header="№ Детали" Binding="{Binding IdDetailNavigation}"/>
+                            <DataGridTextColumn Header="№ Детали" Binding="{Binding IdDetail}"/>
                             <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}"/>
-                            <DataGridTextColumn Header="№ Склада" Binding="{Binding IdWarehouseToNavigation}"/>
-                            <DataGridTextColumn Header="№ Пользователя" Binding="{Binding IdUserNavigation}"/>
+                            <DataGridTextColumn Header="№ Склада" Binding="{Binding IdWarehouseTo}"/>
+                            <DataGridTextColumn Header="№ Пользователя" Binding="{Binding IdUser}"/>
                             <DataGridTextColumn Header="Статус" Binding="{Binding Status}"/>
                             <DataGridTextColumn Header="Дата создания" Binding="{Binding DateCreated}"/>
                             <DataGridTextColumn Header="Дата завершения" Binding="{Binding DateCompleted}"/>
@@ -211,8 +205,8 @@
                     <DataGrid x:Name="dg_specific" Grid.ColumnSpan="3" AutoGenerateColumns="False" IsReadOnly="True">
                         <DataGrid.Columns>
                             <!--<DataGridTextColumn Header="№ Спецификации" Binding="{Binding IdSpecification}"/>-->
-                            <DataGridTextColumn Header="№ Детали" Binding="{Binding IdParentDetailNavigation}"/>
-                            <DataGridTextColumn Header="№ Компонента детали" Binding="{Binding IdComponentDetailNavigation}"/>
+                            <DataGridTextColumn Header="№ Детали" Binding="{Binding IdParentDetail}"/>
+                            <DataGridTextColumn Header="№ Компонента детали" Binding="{Binding IdComponentDetail}"/>
                             <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}"/>
                         </DataGrid.Columns>
                     </DataGrid>

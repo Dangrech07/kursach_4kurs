@@ -43,20 +43,7 @@ public partial class AccountingForPartSpecificationsContext : DbContext
     {
         modelBuilder.Entity<CompositionOfDetail>(entity =>
         {
-            entity.HasNoKey();
-
-            entity.Property(e => e.Aluminum).HasDefaultValue(false);
-            entity.Property(e => e.Brass).HasDefaultValue(false);
-            entity.Property(e => e.Bronze).HasDefaultValue(false);
-            entity.Property(e => e.CastIron).HasDefaultValue(false);
-            entity.Property(e => e.Copper).HasDefaultValue(false);
-            entity.Property(e => e.IdDetail).ValueGeneratedOnAdd();
-            entity.Property(e => e.Steel).HasDefaultValue(false);
-
-            entity.HasOne(d => d.IdDetailNavigation).WithMany()
-                .HasForeignKey(d => d.IdDetail)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_CompositionOfDetails_Details");
+            entity.HasKey(e => e.IdCompDetail);
         });
 
         modelBuilder.Entity<Detail>(entity =>
@@ -124,12 +111,12 @@ public partial class AccountingForPartSpecificationsContext : DbContext
 
             entity.HasIndex(e => new { e.IdParentDetail, e.IdComponentDetail }, "UQ_Spec").IsUnique();
 
-            entity.HasOne(d => d.IdComponentDetailNavigation).WithMany(p => p.SpecificationIdComponentDetailNavigations)
+            entity.HasOne(d => d.IdComponentDetailNavigation).WithMany(p => p.Specifications)
                 .HasForeignKey(d => d.IdComponentDetail)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Spec_Component");
+                .HasConstraintName("FK_Specifications_CompositionOfDetails");
 
-            entity.HasOne(d => d.IdParentDetailNavigation).WithMany(p => p.SpecificationIdParentDetailNavigations)
+            entity.HasOne(d => d.IdParentDetailNavigation).WithMany(p => p.Specifications)
                 .HasForeignKey(d => d.IdParentDetail)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Spec_Parent");

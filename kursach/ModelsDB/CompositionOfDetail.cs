@@ -5,21 +5,9 @@ namespace kursach.ModelsDB;
 
 public partial class CompositionOfDetail
 {
-    public int IdDetail { get; set; }
+    public int IdCompDetail { get; set; }
 
-    public string NameDetail { get; set; } = null!;
+    public string Name { get; set; } = null!;
 
-    public bool? Steel { get; set; }
-
-    public bool? CastIron { get; set; }
-
-    public bool? Aluminum { get; set; }
-
-    public bool? Copper { get; set; }
-
-    public bool? Brass { get; set; }
-
-    public bool? Bronze { get; set; }
-
-    public virtual Detail IdDetailNavigation { get; set; } = null!;
+    public virtual ICollection<Specification> Specifications { get; set; } = new List<Specification>();
 }

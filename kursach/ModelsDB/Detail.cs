@@ -19,7 +19,5 @@ public partial class Detail
 
     public virtual ICollection<ProductionOrder> ProductionOrders { get; set; } = new List<ProductionOrder>();
 
-    public virtual ICollection<Specification> SpecificationIdComponentDetailNavigations { get; set; } = new List<Specification>();
-
-    public virtual ICollection<Specification> SpecificationIdParentDetailNavigations { get; set; } = new List<Specification>();
+    public virtual ICollection<Specification> Specifications { get; set; } = new List<Specification>();
 }

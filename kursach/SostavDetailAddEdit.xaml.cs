@@ -38,19 +38,14 @@ namespace kursach
             {
                 Title = "Изменение";
                 btn_AddEdit.Content = "Изменить";
-                sostav = db.CompositionOfDetails.Find(Data.CompOfDetail.Code);
+                sostav = db.CompositionOfDetails.Find(Data.CompOfDetail.IdCompDetail);
             }
             DataContext = sostav;
         }
         private void AddEdit_Click(object sender, RoutedEventArgs e)
         {
             StringBuilder errors = new StringBuilder();
-            int x;
-
-            string size = Data.CompOfDetail.Code.ToString();
-            int new_index = size.Length + 1;
-            tb_CodeDetail.Text = new_index.ToString();
-            if (tb_nameDelail.Text == null) errors.AppendLine("Введите название детали!");
+            if (tb_nameDelail.Text == null) errors.AppendLine("Введите название компонента детали!");
 
             if(errors.Length > 0)
             {

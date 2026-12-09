@@ -11,25 +11,15 @@
             <RowDefinition Height="1*"/>
             <RowDefinition Height="1*"/>
             <RowDefinition Height="1*"/>
-            <RowDefinition Height="1*"/>
-            <RowDefinition Height="1*"/>
-            <RowDefinition Height="1*"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="1*"/>
             <ColumnDefinition Width="1*"/>
         </Grid.ColumnDefinitions>
-        <Label Content="Код детали" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-        <TextBox x:Name="tb_CodeDetail" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Width="120" Text="{Binding Path=Code}" IsReadOnly="True"/>
-        <Label Content="Название детали" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1"/>
-        <TextBox x:Name="tb_nameDelail" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Width="120" Grid.Column="1" Text="{Binding Path=NameDetail}"/>
-
-        <CheckBox x:Name="Chb_steel" Content="Сталь" Grid.Row="2" IsChecked="{Binding Path=Steel}"/>
-        <CheckBox x:Name="Chb_chugun" Content="Чугун" Grid.Row="3" IsChecked="{Binding Path=CastIron}"/>
-        <CheckBox x:Name="Chb_aluminium" Content="Алюминий" Grid.Row="4" IsChecked="{Binding Path=Aluminum}"/>
-        <CheckBox x:Name="Chb_cooper" Content="Медь" Grid.Row="2" Grid.Column="1" IsChecked="{Binding Path=Copper}"/>
-        <CheckBox x:Name="Chb_latun" Content="Латунь" Grid.Row="3" Grid.Column="1" IsChecked="{Binding Path=Brass}"/>
-        <CheckBox x:Name="Chb_bronze" Content="Бронза" Grid.Row="4" Grid.Column="1" IsChecked="{Binding Path=Bronze}"/>
+        <Label Content="Код компонента детали" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <TextBox x:Name="tb_CodeDetail" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Width="120" Text="{Binding Path=IdCompDetail}" IsReadOnly="True"/>
+        <Label Content="Название" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1"/>
+        <TextBox x:Name="tb_nameDelail" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Width="120" Grid.Column="1" Text="{Binding Path=Name}"/>
 
         <Button x:Name="btn_AddEdit" Content="Button" Grid.Row="5" HorizontalAlignment="Center" VerticalAlignment="Center" Click="AddEdit_Click"/>
         <Button Content="Отмена" Grid.Row="5" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="1" Click="Cancel_Click"/>

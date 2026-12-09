@@ -13,7 +13,7 @@ public partial class Specification
 
     public int Quantity { get; set; }
 
-    public virtual Detail IdComponentDetailNavigation { get; set; } = null!;
+    public virtual CompositionOfDetail IdComponentDetailNavigation { get; set; } = null!;
 
     public virtual Detail IdParentDetailNavigation { get; set; } = null!;
 }
