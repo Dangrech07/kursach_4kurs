@@ -19,7 +19,7 @@
         </Grid.ColumnDefinitions>
 
         <Label Content="№ Спецификации" HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
-        <TextBox x:Name="tb_numSP" HorizontalAlignment="Center" VerticalAlignment="Top" Grid.Row="1" Width="50" IsReadOnly="True" Text="{Binding Path=IdSpecification}"/>
+        <TextBox x:Name="tb_numSP" HorizontalAlignment="Center" VerticalAlignment="Top" Grid.Row="1" Width="50" Text="{Binding Path=IdSpecification}"/>
 
         <Label Content="№ Детали" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Column="1"/>
         <TextBox x:Name="tb_numDetail" HorizontalAlignment="Center" VerticalAlignment="Top" Grid.Row="1" Grid.Column="1" Width="50" Text="{Binding Path=IdParentDetail}"/>

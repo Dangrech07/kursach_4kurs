@@ -128,7 +128,7 @@
                     </Grid.RowDefinitions>
                     <DataGrid x:Name="dg_componentorder" Grid.ColumnSpan="3" AutoGenerateColumns="False" IsReadOnly="True">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="№ заказа" Binding="{Binding IdOrderNavigation}"/>
+                            <DataGridTextColumn Header="№ заказа" Binding="{Binding IdOrder}"/>
                             <!--<DataGridTextColumn Header="№ компонента детали" Binding="{Binding IdComponentDetailNavigation}"/>-->
                             <DataGridTextColumn Header="Планируемое кол-во " Binding="{Binding QuantityPlanned}"/>
                             <DataGridTextColumn Header="Фактическое кол-во " Binding="{Binding QuantityActual}"/>

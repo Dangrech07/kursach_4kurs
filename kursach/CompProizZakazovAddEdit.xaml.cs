@@ -38,7 +38,7 @@ namespace kursach
             {
                 Title = "Изменение";
                 btn_AddEdit.Content = "Изменить";
-                poc = db.ProductionOrderComponents.Find(Data.productionOrderComp.IdOrder);
+                poc = db.ProductionOrderComponents.Find(Data.productionOrderComp.IdComponentDetail);
             }
             DataContext = poc;
         }
